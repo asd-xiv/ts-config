@@ -79,8 +79,8 @@ All 3 targets extend a common set of rules:
 {
   "module": "nodenext",
   "moduleResolution": "nodenext",
-  "target": "es2022",
-  "lib": ["es2023"],
+  "target": "es2025",
+  "lib": ["es2025"],
   "types": ["node"]
 }
 ```
