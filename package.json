@@ -24,12 +24,11 @@
     "release:local": "semantic-release --no-ci"
   },
   "devDependencies": {
-    "@asd14/prettier-config": "^1.6.0",
-    "@asd14/semantic-release-config": "^2.0.0",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "prettier": "^3.10.1",
-    "semantic-release": "^26.0.1"
+    "@asd14/prettier-config": "^1.7.0",
+    "@asd14/release-config": "^1.0.0",
+    "@commitlint/cli": "^21.3.0",
+    "prettier": "^3.10.2",
+    "semantic-release": "^26.0.2"
   },
   "peerDependencies": {
     "typescript": "^6"
