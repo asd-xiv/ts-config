@@ -52,6 +52,7 @@ All 3 targets extend a common set of rules:
   "allowJs": true,
   "checkJs": true,
   "declaration": true,
+  "erasableSyntaxOnly": true,
   "esModuleInterop": true,
   "forceConsistentCasingInFileNames": true,
   "incremental": true,
@@ -68,7 +69,8 @@ All 3 targets extend a common set of rules:
   "skipDefaultLibCheck": true,
   "skipLibCheck": true,
   "sourceMap": true,
-  "strict": true
+  "strict": true,
+  "verbatimModuleSyntax": true
 }
 ```
 
