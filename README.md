@@ -3,7 +3,8 @@
 
 # @asd14/ts-config
 
-> ASD14's reusable TypeScript configurations.
+> TypeScript configs for code that runs as written: write the syntax of the Node
+> LTS you ship to, and test the code you write.
 
 **🎯 A target per kind of project**\
 `node` for a package on Node 26, `react` for an app a bundler builds, and `ink`

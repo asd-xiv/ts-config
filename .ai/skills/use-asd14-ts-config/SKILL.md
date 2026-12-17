@@ -11,10 +11,10 @@ metadata:
   version: "0.1.0"
 ---
 
-`@asd14/ts-config` contains ASD14's reusable TypeScript configurations, one per
-target: `node`, `react` and `ink`, like `@tsconfig/node22`. The targets set no
-`include`, `rootDir` or `outDir`: only the package knows where its files are.
-The targets set `noEmit`: the build script turns it off.
+`@asd14/ts-config` contains TypeScript configs for code that runs as written,
+one per target: `node`, `react` and `ink`, like `@tsconfig/node22`. The targets
+set no `include`, `rootDir` or `outDir`: only the package knows where its files
+are. The targets set `noEmit`: the build script turns it off.
 
 ## Features
 

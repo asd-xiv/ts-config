@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@asd14/ts-config",
   "version": "5.0.0",
-  "description": "ASD14's reusable Typescript configs",
+  "description": "TypeScript configs for code that runs as written: write the syntax of the Node LTS you ship to, and test the code you write",
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
