@@ -68,7 +68,7 @@ All 3 targets extend a common set of rules:
   "resolveJsonModule": true,
   "skipDefaultLibCheck": true,
   "skipLibCheck": true,
-  "sourceMap": true,
+  "sourceMap": false,
   "strict": true,
   "verbatimModuleSyntax": true
 }
@@ -83,6 +83,7 @@ All 3 targets extend a common set of rules:
   "moduleResolution": "nodenext",
   "target": "es2025",
   "lib": ["es2025"],
+  "rewriteRelativeImportExtensions": true,
   "types": ["node"]
 }
 ```

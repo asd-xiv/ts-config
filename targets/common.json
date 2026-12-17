@@ -20,7 +20,6 @@
     "noUnusedParameters": true,
     "removeComments": false,
     "resolveJsonModule": true,
-    "rewriteRelativeImportExtensions": true,
     "skipDefaultLibCheck": true,
     "skipLibCheck": true,
     "sourceMap": false,
