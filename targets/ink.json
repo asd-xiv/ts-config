@@ -5,7 +5,6 @@
   "compilerOptions": {
     "module": "esnext",
     "moduleResolution": "nodenext",
-    "target": "es2025",
     "jsx": "react-jsx",
     "lib": ["es2025", "dom"],
     "rewriteRelativeImportExtensions": true,

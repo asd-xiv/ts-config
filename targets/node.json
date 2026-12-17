@@ -5,7 +5,6 @@
   "compilerOptions": {
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "target": "es2025",
     "lib": ["es2025"],
     "rewriteRelativeImportExtensions": true,
     "types": ["node"]
