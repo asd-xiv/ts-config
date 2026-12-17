@@ -107,9 +107,10 @@ All 3 targets extend a common set of rules:
 {
   "module": "esnext",
   "moduleResolution": "nodenext",
-  "target": "esnext",
+  "target": "es2025",
   "jsx": "react-jsx",
-  "lib": ["es2023", "dom"],
+  "lib": ["es2025", "dom"],
+  "rewriteRelativeImportExtensions": true,
   "types": ["node"]
 }
 ```
