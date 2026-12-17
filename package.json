@@ -12,7 +12,8 @@
     "url": "git+https://github.com/asd-xiv/ts-config.git"
   },
   "files": [
-    "targets"
+    "targets",
+    ".ai"
   ],
   "type": "module",
   "scripts": {
