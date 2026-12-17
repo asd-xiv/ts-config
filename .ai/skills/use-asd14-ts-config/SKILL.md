@@ -129,10 +129,7 @@ todo/
     }
   },
   "scripts": {
-    "clean:dist": "mkdir -p dist && find dist -type f '(' -name '*.js' -o -name '*.js.map' ')' -delete",
-    "clean:ts-cache": "rm -f node_modules/.tmp/*.tsbuildinfo",
-    "clean:types": "npm run clean:ts-cache && mkdir -p dist && find dist -type f '(' -name '*.d.ts' -o -name '*.d.ts.map' ')' -delete",
-    "prebuild": "npm run clean:dist && npm run clean:types",
+    "prebuild": "rm -rf dist node_modules/.tmp/tsconfig.code.tsbuildinfo",
     "build": "tsc --noEmit false --project ./.tsconfig/code.json",
     "typecheck:code": "tsc --project ./.tsconfig/code.json",
     "typecheck:tests": "tsc --project ./.tsconfig/tests.json",

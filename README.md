@@ -241,10 +241,7 @@ todo/
    ```json
    {
      "scripts": {
-       "clean:dist": "mkdir -p dist && find dist -type f '(' -name '*.js' -o -name '*.js.map' ')' -delete",
-       "clean:ts-cache": "rm -f node_modules/.tmp/*.tsbuildinfo",
-       "clean:types": "npm run clean:ts-cache && mkdir -p dist && find dist -type f '(' -name '*.d.ts' -o -name '*.d.ts.map' ')' -delete",
-       "prebuild": "npm run clean:dist && npm run clean:types",
+       "prebuild": "rm -rf dist node_modules/.tmp/tsconfig.code.tsbuildinfo",
        "build": "tsc --noEmit false --project ./.tsconfig/code.json",
        "typecheck:code": "tsc --project ./.tsconfig/code.json",
        "typecheck:tests": "tsc --project ./.tsconfig/tests.json",
@@ -262,10 +259,10 @@ todo/
    - Add `test:code` and `coverage` when you create `tests.json`
    - `--conditions` turns on the `@acme/todo/source` condition for Node, as
      `customConditions` does for `tsc`
-   - `prebuild` deletes the old output, because `tsc` leaves the output of a
-     deleted or renamed file in `dist/`
-   - `prebuild` deletes the cache too, because `tsc` writes nothing into an
-     emptied `dist/` while its cache exists
+   - `prebuild` deletes `dist/`, because `tsc` never deletes the output of a
+     deleted or renamed file
+   - `prebuild` deletes the build's cache too, because `tsc` writes nothing into
+     an emptied `dist/` while that cache exists
 
 8. **Type-check, test and build**
 
