@@ -48,8 +48,8 @@ npm install --save-dev @types/node   # for the node and ink targets
 ```
 
 > [!IMPORTANT]\
-> `typescript` 6 is a peerDependency. The node and ink targets set
-> `"types": ["node"]`, so `tsc` fails without `@types/node` (TS2688)
+> The node and ink targets set `"types": ["node"]`, so `tsc` fails without
+> `@types/node` (TS2688)
 
 ## Quick Start
 
@@ -61,8 +61,7 @@ Pick the target by the kind of project:
 | `ink`   | a terminal app built with Ink | `tsc`                           |
 | `react` | a React app                   | a bundler, eg. `@asd14/vblocks` |
 
-The steps below set up a Node package, `@acme/todo`. `tsc` builds its `src/` to
-`dist/`. Node 26 runs its tests on `src/`:
+The steps below set up a Node package, `@acme/todo`:
 
 ```text
 todo/
@@ -79,12 +78,8 @@ todo/
 └── tsconfig.json     # lists the configs of .tsconfig/, for the editor
 ```
 
-- Give each concern of the package, eg. the code or the tests, its own config in
-  `.tsconfig/`. Each extends `base.json`
-- Create a config only when the package has a file for it, because `tsc` fails
-  on a config whose `include` matches no file (TS18003)
-- Put each file in one config only: `code.json` excludes the tests, which
-  `tests.json` includes
+Create a config only when the package has a file for it, because `tsc` fails on
+a config whose `include` matches no file (TS18003).
 
 1. **Extend a target**
 
@@ -104,10 +99,8 @@ todo/
 
    - The targets set no `include`, `rootDir` or `outDir`. Only the package knows
      where its files are
-   - The targets set `noEmit`, so each config only checks its files. The build
-     script turns it off, in step 7
-   - `customConditions` turns on the `@acme/todo/source` condition for `tsc`.
-     With it, the package's own imports resolve to `src/`, as step 6 maps them
+   - `customConditions` makes `tsc` resolve the package's own imports to `src/`,
+     through the maps of step 6
 
    > [!IMPORTANT]\
    > Name the condition after the package. Node applies a condition to every
@@ -140,9 +133,9 @@ todo/
 
    - `rootDir` makes `dist/` mirror `src/`: `src/index.ts` becomes
      `dist/index.js`, not `dist/src/index.js`
-   - The targets turn on `incremental`, so `tsc` keeps a cache.
-     `tsBuildInfoFile` moves it from `.tsconfig/` to `node_modules/.tmp/`, one
-     file per config
+   - The targets turn on `incremental`. `tsBuildInfoFile` moves its cache out of
+     `.tsconfig/`, one file per config
+   - `code.json` excludes the tests, or `tsc` would write them to `dist/`
 
 3. **Type-check the tests**
 
@@ -158,8 +151,6 @@ todo/
      "include": ["../src/**/*.test.ts"]
    }
    ```
-
-   `code.json` excludes the tests, or `tsc` would write them to `dist/`
 
 4. **Type-check the tools' config files**
 
@@ -194,7 +185,6 @@ todo/
 
    - The editor opens each file with the first config in `references` that
      matches it
-   - List each config of `.tsconfig/` but `base.json`
    - `"files": []` leaves the root config without a file of its own, so `tsc` on
      it checks nothing. Run the scripts of step 7
 
@@ -223,14 +213,7 @@ todo/
    }
    ```
 
-   - `#self/*` imports a file by its path in `src/`, eg.
-     `#self/utils/format-date.ts`. With the `@acme/todo/source` condition, it
-     resolves to `src/`. Without the condition, as in the published package, it
-     resolves to `dist/`
-   - With the condition, an import of `@acme/todo` from inside the package
-     resolves to `src/` too, through `exports`, eg. in an example or a docs file
-   - `files` publishes only `dist/`. The `src/` paths of the condition exist
-     only in the repo
+   - The package can import itself by name, eg. `@acme/todo` in an example file
    - The node target needs `"type": "module"`. Under `verbatimModuleSyntax`, a
      CommonJS file cannot use `import` or `export` (TS1295)
 
@@ -253,12 +236,9 @@ todo/
    }
    ```
 
-   - Add one `typecheck:<concern>` per config. `typecheck` runs them all
    - `build` passes `--noEmit false`, because the targets set `noEmit`. Without
      it, `tsc` writes nothing, and still exits 0
-   - Add `test:code` and `coverage` when you create `tests.json`
-   - `--conditions` turns on the `@acme/todo/source` condition for Node, as
-     `customConditions` does for `tsc`
+   - `--conditions` does for Node what `customConditions` does for `tsc`
    - `prebuild` deletes `dist/`, because `tsc` never deletes the output of a
      deleted or renamed file
    - `prebuild` deletes the build's cache too, because `tsc` writes nothing into
@@ -293,9 +273,8 @@ import { formatDate } from "#self/utils/format-date.ts"
 import { stringifyTodo } from "./stringify-todo.ts"
 ```
 
-In `dist/`, `tsc` rewrites `./stringify-todo.ts` to `./stringify-todo.js`. It
-leaves `#self/utils/format-date.ts` as written. Node resolves it through
-`imports`, to `dist/utils/format-date.js`
+In `dist/`, `tsc` rewrites `./stringify-todo.ts` to `./stringify-todo.js`, and
+leaves `#self/utils/format-date.ts` for `imports` to resolve
 
 > [!IMPORTANT]\
 > Never use `paths` in a Node package. `tsc` leaves a `paths` import as written
@@ -359,8 +338,8 @@ leaves `#self/utils/format-date.ts` as written. Node resolves it through
 
 ### Set up a React app
 
-A bundler writes the JS of a React app, eg. `@asd14/vblocks`, which builds with
-webpack and SWC. `tsc` only type-checks the app. In `tsconfig.json`:
+A bundler writes the JS of a React app, eg. `@asd14/vblocks`. In
+`tsconfig.json`:
 
 ```json
 {
@@ -374,19 +353,16 @@ webpack and SWC. `tsc` only type-checks the app. In `tsconfig.json`:
 }
 ```
 
-- The react target sets `noEmit`, so `tsc` only checks the app
 - `tsc` cannot write the JS of a React app (TS5096): the react target turns on
   `allowImportingTsExtensions` without `rewriteRelativeImportExtensions`. To
   write its `.d.ts`, pass `--noEmit false` and `--emitDeclarationOnly`
-- A `paths` alias works here, eg. `@self/*`, because the bundler resolves it
-  too. vblocks resolves `@self` to `src/`
+- A `paths` alias works here, because the bundler resolves it too
 - Since 4.2.0, the react target accepts a `paths` import with a `.tsx`
   extension, eg. `@self/pages/box/index.tsx`
 
 ### Set up an Ink app
 
-`tsc` writes the JS of an Ink app, as it does for a Node package. Follow the
-Quick Start, with the ink target in `.tsconfig/base.json`:
+Follow the Quick Start, with the ink target in `.tsconfig/base.json`:
 
 ```diff
  {
@@ -394,9 +370,6 @@ Quick Start, with the ink target in `.tsconfig/base.json`:
 -  "extends": "@asd14/ts-config/targets/node",
 +  "extends": "@asd14/ts-config/targets/ink",
 ```
-
-`"jsx": "react-jsx"` decides the JSX output, not `target`. A `.tsx` file does
-not import React:
 
 ```tsx
 // src/hello.tsx
@@ -417,14 +390,10 @@ export { Hello };
 
 ## Targets
 
-There are 3 configurations, each tailored for a specific **target environment**:
-`node`, `react` and [`ink`](https://github.com/vadimdemedes/ink).
-
 ### Common Configuration
 
-All 3 targets extend a common set of rules:
-
 ```json
+// @asd14/ts-config/targets/common.json, which the 3 targets extend
 {
   "allowImportingTsExtensions": true,
   "allowJs": true,
